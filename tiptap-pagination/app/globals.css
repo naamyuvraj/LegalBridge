@@ -1,0 +1,76 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background-color: #e5e7eb; /* Tailwind gray-200 */
+}
+
+.ProseMirror {
+  outline: none;
+  font-family: "Times New Roman", serif;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+.ProseMirror p {
+  margin: 0 0 12pt 0;
+}
+
+.ProseMirror h1 {
+  font-size: 18pt;
+  font-weight: bold;
+  margin-bottom: 12pt;
+}
+
+.ProseMirror h2 {
+  font-size: 16pt;
+  font-weight: bold;
+  margin-bottom: 10pt;
+}
+
+@media print {
+  /* Remove app UI */
+  body {
+    background: white;
+    margin: 0;
+  }
+
+  /* Hide non-document UI if any */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Each page prints as a real page */
+  .page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+  }
+
+  /* Ensure correct page size */
+  @page {
+    size: letter;
+    margin: 1in;
+  }
+}
+.editor-content {
+  position: relative;
+}
+
+/* Simulate top margin for every page */
+.editor-content::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 96px,
+    transparent 1056px,
+    transparent 1056px
+  );
+}
